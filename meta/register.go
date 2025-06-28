@@ -4,7 +4,7 @@ import (
 	"go-mcp/schema"
 	"go-mcp/tools"
 	"go-mcp/types"
-	"log"
+	"go-mcp/internal/mcplog"
 )
 
 func (fm FunctionMeta) Register() {
@@ -13,7 +13,7 @@ func (fm FunctionMeta) Register() {
 	// Get the raw JSON schema and required fields in one call
 	rawjson, required, err := fm.RawWithRequired()
 	if err != nil {
-		log.Printf("Error generating schema for %s: %v", fm.Name, err)
+		mcplog.Printf("Error generating schema for %s: %v", fm.Name, err)
 		return
 	}
 

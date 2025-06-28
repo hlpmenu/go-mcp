@@ -1,6 +1,7 @@
 package gomcp
 
 import (
+	"go-mcp/internal/mcplog"
 	"log"
 	"os"
 )
@@ -9,7 +10,7 @@ var ShouldLog bool = false
 
 func LogPrintf(format string, v ...interface{}) {
 	if ShouldLog {
-		log.Printf(format, v...)
+		mcplog.Printf(format, v...)
 	}
 }
 
@@ -20,7 +21,7 @@ func InitLogging(dst string) error {
 	logFile, err := os.OpenFile(dst, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0666)
 	if err == nil {
 		log.SetOutput(logFile)
-		ShouldLog = true
+		mcplog.EnableLogging()
 		defer logFile.Close()
 	}
 	return nil

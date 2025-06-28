@@ -7,7 +7,7 @@ import (
 	"go-mcp/internal/debug"
 	"go-mcp/meta"
 	"go-mcp/tools"
-	"log"
+	"go-mcp/internal/mcplog"
 	"os"
 	"testing"
 )
@@ -39,7 +39,7 @@ func TestRegisterTool(t *testing.T) {
 		t.Errorf("Expected tool to be registered")
 	}
 	for _, tool := range gompc.GetMCPTools() {
-		log.Printf("Tool: %s", tool.Name)
+		mcplog.Printf("Tool: %s", tool.Name)
 	}
 
 }

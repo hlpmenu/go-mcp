@@ -3,7 +3,7 @@ package tools
 import (
 	"fmt"
 	"go-mcp/types"
-	"log"
+	"go-mcp/internal/mcplog"
 )
 
 type ToolHandlers map[string]types.ToolFunc
@@ -29,7 +29,7 @@ func GetMCPTools() []*types.Tool {
 
 // Add adds a new MCP tool handler to the map
 func AddHandler(name string, handler types.ToolFunc) {
-	log.Printf("Registering tool %s", name)
+	mcplog.Printf("Registering tool %s", name)
 	mcpToolHandlers[name] = handler
 }
 

@@ -4,7 +4,7 @@ import (
 	"bufio"
 	"encoding/json"
 	"fmt"
-	"log"
+	"go-mcp/internal/mcplog"
 	"os"
 
 	jsonrpc "go-mcp/internal/json_rpc"
@@ -24,12 +24,12 @@ func Scan() {
 		var request = &jsonrpc.JSONRPCRequest{}
 		err := json.Unmarshal([]byte(line), request)
 		if err != nil {
-			log.Printf("Parse error: %v", err)
+			mcplog.Printf("Parse error: %v", err)
 			sendError(enc, nil, jsonrpc.JSONRPCErrorParseError, fmt.Sprintf("Parse error: %v", err))
 			continue
 		}
 
-		log.Printf("Method: %s, ID: %v", request.Method, request.ID)
+		mcplog.Printf("Method: %s, ID: %v", request.Method, request.ID)
 
 		if request.Jsonrpc != jsonrpc.JSONRPCVersion20 {
 			sendError(enc, request.ID, jsonrpc.JSONRPCErrorInvalidRequest, "Invalid Request: jsonrpc version must be 2.0")
@@ -62,13 +62,13 @@ func Scan() {
 			}
 
 		default:
-			log.Printf("Unknown method requested: %s", request.Method)
+			mcplog.Printf("Unknown method requested: %s", request.Method)
 			sendError(enc, request.ID, jsonrpc.JSONRPCErrorMethodNotFound, fmt.Sprintf("Method not found: %s", request.Method))
 		}
 	}
 	err := scanner.Err()
 	if err != nil {
-		log.Printf("Error reading input: %v", err)
+		mcplog.Printf("Error reading input: %v", err)
 	}
 
 }

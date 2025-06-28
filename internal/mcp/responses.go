@@ -3,7 +3,7 @@ package mcp
 import (
 	"encoding/json"
 	jsonrpc "go-mcp/internal/json_rpc"
-	"log"
+	"go-mcp/internal/mcplog"
 )
 
 func sendResponse(enc *json.Encoder, id any, result any) {
@@ -11,11 +11,11 @@ func sendResponse(enc *json.Encoder, id any, result any) {
 
 	// Log the actual JSON being sent to file
 	if jsonBytes, err := json.Marshal(response); err == nil {
-		log.Printf("Sending response: %s", string(jsonBytes))
+		mcplog.Printf("Sending response: %s", string(jsonBytes))
 	}
 
 	if err := enc.Encode(response); err != nil {
-		log.Printf("Error encoding response: %v", err)
+		mcplog.Printf("Error encoding response: %v", err)
 	}
 }
 
@@ -33,8 +33,8 @@ func sendError(enc *json.Encoder, id any, code int, message string) {
 func SendResponse(response interface{}) {
 	jsonBytes, err := json.Marshal(response)
 	if err == nil {
-		log.Printf("Sending response: %s", string(jsonBytes))
+		mcplog.Printf("Sending response: %s", string(jsonBytes))
 	} else {
-		log.Printf("Error encoding response: %v", err)
+		mcplog.Printf("Error encoding response: %v", err)
 	}
 }

@@ -3,7 +3,7 @@ package meta
 import (
 	"encoding/json"
 	"fmt"
-	"log"
+	"go-mcp/internal/mcplog"
 	"reflect"
 	"strconv"
 	"strings"
@@ -76,7 +76,7 @@ func (meta *FunctionMeta) genProps() (map[string]string, error) {
 
 		// If the json tag is still invalid, panic
 		if strings.Contains(jsonTag, ",") {
-			log.Printf("Invalid json tag for field %s: %s", field.Name, jsonTag)
+			mcplog.Printf("Invalid json tag for field %s: %s", field.Name, jsonTag)
 			return nil, fmt.Errorf("field %s missing required tags", field.Name)
 		}
 
@@ -218,7 +218,7 @@ func processObject(elemType reflect.Type) (string, error) {
 
 		// If the json tag is still invalid, panic
 		if strings.Contains(jsonTag, ",") {
-			log.Printf("Invalid json tag for field %s: %s", field.Name, jsonTag)
+			mcplog.Printf("Invalid json tag for field %s: %s", field.Name, jsonTag)
 			return "", fmt.Errorf("field %s missing required tags", field.Name)
 		}
 
