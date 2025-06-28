@@ -22,7 +22,6 @@ func InitLogging(dst string) error {
 	if err == nil {
 		log.SetOutput(logFile)
 		mcplog.EnableLogging()
-		defer logFile.Close()
 	}
 	return nil
 }

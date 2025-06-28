@@ -1,0 +1,40 @@
+2025/06/29 01:47:35 Method: initialize, ID: 0
+2025/06/29 01:47:35 Sending response: {"jsonrpc":"2.0","id":0,"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":true},"resources":{"listChanged":true},"prompts":{}},"serverInfo":{"name":"","version":""}}}
+2025/06/29 01:47:35 Method: initialize, ID: 0
+2025/06/29 01:47:35 Sending response: {"jsonrpc":"2.0","id":0,"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":true},"resources":{"listChanged":true},"prompts":{}},"serverInfo":{"name":"","version":""}}}
+2025/06/29 01:47:35 Method: notifications/initialized, ID: <nil>
+2025/06/29 01:47:35 Unknown method requested: notifications/initialized
+2025/06/29 01:47:36 Method: notifications/initialized, ID: <nil>
+2025/06/29 01:47:36 Unknown method requested: notifications/initialized
+2025/06/29 01:47:36 Method: tools/list, ID: 1
+2025/06/29 01:47:36 Sending response: {"jsonrpc":"2.0","id":1,"result":{"tools":[{"name":"test_usage","title":"test_usage","description":"A simple test tool that echoes back the input with a timestamp.","inputSchema":{"type":"object","properties":{"validation_string":{"description":"A string to validate the tool is working","type":"string"}},"required":["validation_string"],"additionalProperties":false}}]}}
+2025/06/29 01:47:36 Method: tools/list, ID: 2
+2025/06/29 01:47:36 Sending response: {"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"test_usage","title":"test_usage","description":"A simple test tool that echoes back the input with a timestamp.","inputSchema":{"type":"object","properties":{"validation_string":{"description":"A string to validate the tool is working","type":"string"}},"required":["validation_string"],"additionalProperties":false}}]}}
+2025/06/29 01:47:47 Method: tools/list, ID: 3
+2025/06/29 01:47:47 Sending response: {"jsonrpc":"2.0","id":3,"result":{"tools":[{"name":"test_usage","title":"test_usage","description":"A simple test tool that echoes back the input with a timestamp.","inputSchema":{"type":"object","properties":{"validation_string":{"description":"A string to validate the tool is working","type":"string"}},"required":["validation_string"],"additionalProperties":false}}]}}
+2025/06/29 01:49:39 Method: tools/list, ID: 4
+2025/06/29 01:49:39 Sending response: {"jsonrpc":"2.0","id":4,"result":{"tools":[{"name":"test_usage","title":"test_usage","description":"A simple test tool that echoes back the input with a timestamp.","inputSchema":{"type":"object","properties":{"validation_string":{"description":"A string to validate the tool is working","type":"string"}},"required":["validation_string"],"additionalProperties":false}}]}}
+2025/06/29 01:52:06 Method: tools/list, ID: 5
+2025/06/29 01:52:06 Sending response: {"jsonrpc":"2.0","id":5,"result":{"tools":[{"name":"test_usage","title":"test_usage","description":"A simple test tool that echoes back the input with a timestamp.","inputSchema":{"type":"object","properties":{"validation_string":{"description":"A string to validate the tool is working","type":"string"}},"required":["validation_string"],"additionalProperties":false}}]}}
+2025/06/29 01:52:20 Method: tools/list, ID: 6
+2025/06/29 01:52:20 Sending response: {"jsonrpc":"2.0","id":6,"result":{"tools":[{"name":"test_usage","title":"test_usage","description":"A simple test tool that echoes back the input with a timestamp.","inputSchema":{"type":"object","properties":{"validation_string":{"description":"A string to validate the tool is working","type":"string"}},"required":["validation_string"],"additionalProperties":false}}]}}
+2025/06/29 01:52:21 Method: tools/list, ID: 7
+2025/06/29 01:52:21 Sending response: {"jsonrpc":"2.0","id":7,"result":{"tools":[{"name":"test_usage","title":"test_usage","description":"A simple test tool that echoes back the input with a timestamp.","inputSchema":{"type":"object","properties":{"validation_string":{"description":"A string to validate the tool is working","type":"string"}},"required":["validation_string"],"additionalProperties":false}}]}}
+2025/06/29 01:52:50 Method: initialize, ID: 0
+2025/06/29 01:52:50 Sending response: {"jsonrpc":"2.0","id":0,"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":true},"resources":{"listChanged":true},"prompts":{}},"serverInfo":{"name":"","version":""}}}
+2025/06/29 01:52:50 Method: notifications/initialized, ID: <nil>
+2025/06/29 01:52:50 Client initialized notification received
+2025/06/29 01:52:50 Method: tools/list, ID: 1
+2025/06/29 01:52:50 Sending response: {"jsonrpc":"2.0","id":1,"result":{"tools":[{"name":"test_usage","title":"test_usage","description":"A simple test tool that echoes back the input with a timestamp.","inputSchema":{"type":"object","properties":{"validation_string":{"description":"A string to validate the tool is working","type":"string"}},"required":["validation_string"],"additionalProperties":false}}]}}
+2025/06/29 01:52:51 Method: tools/list, ID: 2
+2025/06/29 01:52:51 Sending response: {"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"test_usage","title":"test_usage","description":"A simple test tool that echoes back the input with a timestamp.","inputSchema":{"type":"object","properties":{"validation_string":{"description":"A string to validate the tool is working","type":"string"}},"required":["validation_string"],"additionalProperties":false}}]}}
+2025/06/29 01:52:53 Method: tools/list, ID: 3
+2025/06/29 01:52:53 Sending response: {"jsonrpc":"2.0","id":3,"result":{"tools":[{"name":"test_usage","title":"test_usage","description":"A simple test tool that echoes back the input with a timestamp.","inputSchema":{"type":"object","properties":{"validation_string":{"description":"A string to validate the tool is working","type":"string"}},"required":["validation_string"],"additionalProperties":false}}]}}
+2025/06/29 01:52:53 Method: tools/list, ID: 4
+2025/06/29 01:52:53 Sending response: {"jsonrpc":"2.0","id":4,"result":{"tools":[{"name":"test_usage","title":"test_usage","description":"A simple test tool that echoes back the input with a timestamp.","inputSchema":{"type":"object","properties":{"validation_string":{"description":"A string to validate the tool is working","type":"string"}},"required":["validation_string"],"additionalProperties":false}}]}}
+2025/06/29 01:54:57 Method: tools/list, ID: 5
+2025/06/29 01:54:57 Sending response: {"jsonrpc":"2.0","id":5,"result":{"tools":[{"name":"test_usage","title":"test_usage","description":"A simple test tool that echoes back the input with a timestamp.","inputSchema":{"type":"object","properties":{"validation_string":{"description":"A string to validate the tool is working","type":"string"}},"required":["validation_string"],"additionalProperties":false}}]}}
+2025/06/29 01:55:01 Method: tools/list, ID: 6
+2025/06/29 01:55:01 Sending response: {"jsonrpc":"2.0","id":6,"result":{"tools":[{"name":"test_usage","title":"test_usage","description":"A simple test tool that echoes back the input with a timestamp.","inputSchema":{"type":"object","properties":{"validation_string":{"description":"A string to validate the tool is working","type":"string"}},"required":["validation_string"],"additionalProperties":false}}]}}
+2025/06/29 01:55:06 Method: tools/list, ID: 7
+2025/06/29 01:55:06 Sending response: {"jsonrpc":"2.0","id":7,"result":{"tools":[{"name":"test_usage","title":"test_usage","description":"A simple test tool that echoes back the input with a timestamp.","inputSchema":{"type":"object","properties":{"validation_string":{"description":"A string to validate the tool is working","type":"string"}},"required":["validation_string"],"additionalProperties":false}}]}}

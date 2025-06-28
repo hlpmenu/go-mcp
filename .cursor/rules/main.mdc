@@ -1,0 +1,11 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# Core rules
+
+- Do **not** make code changes if not asked to do so explicitly.
+
+- **never** run ``go build`` or ``go run`` if not directly asked to do so.
+

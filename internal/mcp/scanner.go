@@ -61,6 +61,11 @@ func Scan() {
 				sendResponse(enc, request.ID, *result)
 			}
 
+		case "notifications/initialized":
+			// This is a notification from client indicating it's ready
+			// Notifications don't require responses, so we just acknowledge it
+			mcplog.Printf("Client initialized notification received")
+
 		default:
 			mcplog.Printf("Unknown method requested: %s", request.Method)
 			sendError(enc, request.ID, jsonrpc.JSONRPCErrorMethodNotFound, fmt.Sprintf("Method not found: %s", request.Method))

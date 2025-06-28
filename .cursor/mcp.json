@@ -1,0 +1,8 @@
+{
+    "mcpServers": {
+        "test_usage5": {
+            "command": "./test_usage/test5.bin"
+        }
+
+    }
+}

@@ -1,0 +1,67 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+
+## When to log?
+    - **Always** log inside error handling blocks. The form of logging might differ on the severity, but still there should always be a logging statement using one of the functions mentioned below. Errors should in most situations not be logged by one of the basic logging functions like Log() or Printf() as we would want errors to stand out a bit. Exception being situations where the error is not a "real" error.
+    - When debugging
+    - For scheduled tasks
+    - When you see other parts in the same context is logging or you see it fit.
+
+## Error logging format
+Its important to follow the same format for error logs, as its otherwise hard to find the cause.
+The basic format is: 
+```go
+logger.Warnf("@FunctionName: [A Message, ex for a write function: Error Writing] Error: %s", err)
+```
+The functionname should be written with package included. Ex: 
+```go
+mypackage.MyFunction.
+```
+
+If a function has multiple potentials for errors, also specify where like:
+```go
+logger.Warnf("@FunctionName: @Operation [Message] Error: %s", err)
+```
+If the error was for a operation or function where a value or something similar is important to know, include it in the logging,
+
+If the portion before "Error: %s is long, add a newline before "Error"
+
+Final example implementing this would be something like this, for a hypothetical function supposed to write something:
+```go
+logger.LogRedf("@files.Write: Error writing to disk. Filepath: %s \n Error %s",path, err)
+```
+
+# When to use which logging function
+Note each one has a X and a Xf version.
+
+- ```go 
+  logger.Log() 
+  ```
+  Wrapper for logger.Printf().
+  Your main logging function.
+
+- ```go
+  logger.LogPurplef()
+  ```
+  Use for system messages, ex for "Starting sessions key rolling", or during startup.
+
+- ```go
+  logger.Warnf()
+  ```
+  Use for logging non-critical errors, potential issues, or when debugging to make the debug log entry stand out.
+
+- ```go
+  logger.LogErrorf()
+  ```
+  **important**: Calls exit 1.
+  Use for errors or conditions where its appripriate to terminate the program.
+
+- ```go
+  logger.LogRedf()
+  ```
+  Functionally the same, formated the same, and visually the same as LogErrorf,
+  but does **not** exit the program.
+

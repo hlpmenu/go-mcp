@@ -1,0 +1,53 @@
+# Project specific
+plexus-frontend/
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build outputs
+dist/
+build/
+.output/
+.nuxt/
+
+# Environment files
+.env
+.env.*
+
+# System files
+.DS_Store
+Thumbs.db
+
+# IDE specific files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Cache directories
+.cache/
+.temp/
+
+# Test coverage
+coverage/
+
+# Temporary files
+*.tmp
+*.temp 
+
+## Allowed files
+!.gitignore
+!server_Config.conf
+
+ai-app-bridge.bin
+ai-app-bridge
+ai-app-bridge_dev
+output.json
+GEMINI.md

@@ -1,0 +1,25 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+To fetch a clean markdown version of documentation, run a curl command to fetch it like:
+```shell
+curl -X POST http://localhost:8080/api/tools/markdownify/website -H "Content-Type: application/json" -d '{"url": "https://modelcontextprotocol.io/specification/2025-06-18/"}'
+```
+
+Where url is the url.
+This will return one page.
+
+You can also request multiple pages in one go by using the same host, but this path:
+```
+/api/tools/docs/get
+```
+with this body:
+```json
+{
+"title": "what you want".
+"urls": ["url1","url2"]
+
+}
+```

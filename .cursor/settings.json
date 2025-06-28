@@ -1,0 +1,10 @@
+{
+    "$schema": "vscode://schemas/settings/user",
+    "rules": [
+        {
+            "name": "logging.mdc",
+            "description": "Rules for logging",
+            "glob": "**/*.go"
+        }
+    ]
+}
