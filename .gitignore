@@ -100,3 +100,6 @@ ai-app-bridge_dev
 mcp_log.log
 go-mpc_dev.bin
 go-mpc_dev
+test_usage
+output.json
+GEMINI.md

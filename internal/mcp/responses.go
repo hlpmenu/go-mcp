@@ -29,3 +29,12 @@ func sendError(enc *json.Encoder, id any, code int, message string) {
 		// Error encoding error response - silently ignore to avoid stdout pollution
 	}
 }
+
+func SendResponse(response interface{}) {
+	jsonBytes, err := json.Marshal(response)
+	if err == nil {
+		log.Printf("Sending response: %s", string(jsonBytes))
+	} else {
+		log.Printf("Error encoding response: %v", err)
+	}
+}

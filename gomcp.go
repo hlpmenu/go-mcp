@@ -1,4 +1,4 @@
-package main
+package gomcp
 
 import (
 	"encoding/json"
@@ -6,20 +6,25 @@ import (
 	"go-mcp/tools"
 	"go-mcp/types"
 	"os"
-	"slices"
-
-	"gopkg.hlmpn.dev/pkg/go-logger"
 )
 
-func main() {
-	InitLogging("/mcp_log.log")
-
-	if slices.Contains(os.Args, "-d") {
-		writeToolList()
+func SetServerinfo(servername string, serverversion string) {
+	if servername == "" {
+		servername = "unknown"
 	}
+	if serverversion == "" {
+		serverversion = "unknown"
+	}
+	mcp.SetServerInfo(servername, serverversion)
+}
 
+func RunMCP() {
 	mcp.Scan()
+}
 
+func RunMCPWithLogging(logFilePath string) {
+	InitLogging(logFilePath)
+	RunMCP()
 }
 
 func writeToolList() {
@@ -33,13 +38,13 @@ func writeToolList() {
 	// Marshal to JSON and write to output.json
 	jsonData, err := json.MarshalIndent(response, "", "  ")
 	if err != nil {
-		logger.LogErrorf("Error marshaling JSON: %v", err)
+		LogPrintf("Error marshaling tool list: %v", err)
 		return
 	}
 
 	err = os.WriteFile("output.json", jsonData, 0644)
 	if err != nil {
-		logger.LogErrorf("Error writing output.json: %v", err)
+		LogPrintf("Error writing tool list: %v", err)
 		return
 	}
 }

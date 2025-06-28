@@ -1,0 +1,18 @@
+package gomcp
+
+import (
+	"encoding/json"
+	"go-mcp/tools"
+)
+
+func DecodeParams[T any](input json.RawMessage) (T, error) {
+	return tools.DecodeParams[T](input)
+}
+
+func NewResult(res any) (json.RawMessage, error) {
+	return tools.NewResult(res)
+}
+
+func NewResultWithError(res any, err error) (json.RawMessage, error) {
+	return tools.NewResultWithError(res, err)
+}

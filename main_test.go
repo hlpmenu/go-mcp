@@ -1,15 +1,22 @@
-package main
+package gomcp_test
 
 import (
 	"encoding/json"
 	"errors"
+	gompc "go-mcp"
 	"go-mcp/internal/debug"
 	"go-mcp/meta"
 	"go-mcp/tools"
+	"log"
+	"os"
+	"testing"
 )
 
-func init() {
-	meta.FunctionMeta{
+func TestRegisterTool(t *testing.T) {
+	var workspace string
+	workspace = os.Getenv("PWD")
+	os.Setenv("WORKSPACE_FOLDER_PATHS", workspace)
+	testTool := meta.FunctionMeta{
 		Name:        "go_mpc_package_debug_tool",
 		Description: "A simple test tool that echoes back the input with a timestamp.",
 		Schema:      &debug.TestToolParams{},
@@ -23,5 +30,16 @@ func init() {
 			}
 			return tools.NewResult("tool call successful")
 		},
-	}.Register()
+	}
+
+	gompc.RegisterTools([]*meta.FunctionMeta{&testTool})
+	gompc.InitLogging("/mcp_log.log")
+
+	if !gompc.IsRegistered("go_mpc_package_debug_tool") {
+		t.Errorf("Expected tool to be registered")
+	}
+	for _, tool := range gompc.GetMCPTools() {
+		log.Printf("Tool: %s", tool.Name)
+	}
+
 }
