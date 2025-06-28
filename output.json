@@ -1,0 +1,22 @@
+{
+  "tools": [
+    {
+      "name": "go_mpc_package_debug_tool",
+      "title": "go_mpc_package_debug_tool",
+      "description": "A simple test tool that echoes back the input with a timestamp.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "validation_string": {
+            "description": "A string to validate the tool call. To trigger a error set it to anything, to trigger success set to 'test'",
+            "type": "string"
+          }
+        },
+        "required": [
+          "validation_string"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

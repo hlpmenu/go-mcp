@@ -1,0 +1,9 @@
+package jsonrpc
+
+// JSON-RPC Error codes
+const (
+	JSONRPCErrorParseError     = -32700 // Parse error - Invalid JSON was received by the server
+	JSONRPCErrorInvalidRequest = -32600 // Invalid Request - The JSON sent is not a valid Request object
+	JSONRPCErrorMethodNotFound = -32601 // Method not found - The method does not exist / is not available
+	JSONRPCErrorInvalidParams  = -32602 // Invalid params - Invalid method parameter(s)
+)

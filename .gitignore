@@ -1,0 +1,102 @@
+debugger
+debug
+funcutils
+temp
+tmp
+env
+
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build outputs
+dist/
+build/
+.output/
+.nuxt/
+
+# Environment files
+.env
+.env.*
+
+# System files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# IDE specific files
+.idea/
+.vscode/
+.cursor/
+.cursorignore
+*.swp
+*.swo
+*.swn
+
+# Linux files
+*~
+.fuse_hidden*
+.Trash-*
+.nfs*
+
+# Logs and databases
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.sql
+*.sqlite
+
+# Cache directories
+.cache/
+.temp/
+
+# Test coverage
+coverage/
+coverage.txt
+*.sarif
+
+# Temporary files
+*.tmp
+*.temp 
+
+# Compressed files
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+*.msi
+
+# Local History for Visual Studio Code
+.history/
+
+# Built Visual Studio Code Extensions
+*.vsi
+
+# Air temp files
+.air/
+
+# binary
+cursor-memory
+cursor-memory.bin
+mcp-examples
+
+ai-app-bridge.bin
+ai-app-bridge
+ai-app-bridge_dev
+mcp_log.log
+go-mpc_dev.bin
+go-mpc_dev
