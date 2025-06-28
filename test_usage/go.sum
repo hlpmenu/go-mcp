@@ -1,0 +1,10 @@
+github.com/goccy/go-json v0.10.5 h1:Fq85nIqj+gXn/S5ahsiTlK3TmC85qgirsdTP/+DeaC4=
+github.com/goccy/go-json v0.10.5/go.mod h1:oq7eo15ShAhp70Anwd5lgX2pLfOS3QCiwU/PULtXL6M=
+github.com/goccy/go-reflect v1.2.0 h1:O0T8rZCuNmGXewnATuKYnkL0xm6o8UNOJZd/gOkb9ms=
+github.com/goccy/go-reflect v1.2.0/go.mod h1:n0oYZn8VcV2CkWTxi8B9QjkCoq6GTtCEdfmR66YhFtE=
+gopkg.hlmpn.dev/pkg/go-logger v1.0.0 h1:8yZr6WE/XLQtD5+UNM0poz0CzdH9ybdc60r/ll7Qhec=
+gopkg.hlmpn.dev/pkg/go-logger v1.0.0/go.mod h1:ORt5PSuc70gtLQN5miGBUfC+DHF9uyNIu2TrtOD8JD4=
+gopkg.hlmpn.dev/pkg/jsonres v0.0.2 h1:LzO33s05NJsh/HCY+eBRzZbUYntyJtVclKAk/HY71z0=
+gopkg.hlmpn.dev/pkg/jsonres v0.0.2/go.mod h1:RLswpSnlBnSvginD2DPcXaQFHe1C4ypUyDS6d8EJ7FQ=
+gopkg.hlmpn.dev/pkg/xprint v0.0.7 h1:/AtE33kfwIgKZxRFoEr/AIyE1ggp7oCmhSAzmPTw6n8=
+gopkg.hlmpn.dev/pkg/xprint v0.0.7/go.mod h1:ohIxnGCZ2BkDtnrNX5O3ygPHmrjIkmZT1sJnB/ia6wQ=
