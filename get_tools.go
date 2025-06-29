@@ -13,3 +13,7 @@ func IsRegistered(toolName string) bool {
 func GetMCPTools() []*types.Tool {
 	return tools.GetMCPTools()
 }
+
+func GetTool(toolName string) (types.ToolFunc, error) {
+	return tools.GetMCPTool(toolName)
+}

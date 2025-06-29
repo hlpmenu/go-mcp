@@ -2,8 +2,9 @@ package tools
 
 import (
 	"fmt"
-	"go-mcp/types"
 	"go-mcp/internal/mcplog"
+	"go-mcp/types"
+	"slices"
 )
 
 type ToolHandlers map[string]types.ToolFunc
@@ -35,4 +36,16 @@ func AddHandler(name string, handler types.ToolFunc) {
 
 func AppendDefintion(mcpTool *types.Tool) {
 	mcpToolDefs = append(mcpToolDefs, mcpTool)
+}
+
+func Reset() {
+	mcpToolDefs = make(mcpDefinitions, 0)
+	mcpToolHandlers = make(ToolHandlers)
+}
+
+func Remove(name string) {
+	delete(mcpToolHandlers, name)
+	mcpToolDefs = slices.DeleteFunc(mcpToolDefs, func(t *types.Tool) bool {
+		return t.Name == name
+	})
 }
