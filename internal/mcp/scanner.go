@@ -62,9 +62,22 @@ func Scan() {
 			}
 
 		case "notifications/initialized":
-			// This is a notification from client indicating it's ready
-			// Notifications don't require responses, so we just acknowledge it
-			mcplog.Printf("Client initialized notification received")
+			err := handleNotificationInitialized(request.Params)
+			if err != nil {
+				mcplog.Printf("Error handling initialized notification: %v", err)
+			}
+
+		case "notifications/cancelled":
+			err := handleNotificationCancelled(request.Params)
+			if err != nil {
+				mcplog.Printf("Error handling cancelled notification: %v", err)
+			}
+
+		case "notifications/progress":
+			err := handleNotificationProgress(request.Params)
+			if err != nil {
+				mcplog.Printf("Error handling progress notification: %v", err)
+			}
 
 		default:
 			mcplog.Printf("Unknown method requested: %s", request.Method)

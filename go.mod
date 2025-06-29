@@ -1,4 +1,4 @@
-module go-mcp
+module gopkg.hlmpn.dev/pkg/go-mcp
 
 go 1.24.3
 
