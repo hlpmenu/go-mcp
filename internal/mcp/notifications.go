@@ -2,7 +2,7 @@ package mcp
 
 import (
 	"encoding/json"
-	"go-mcp/internal/mcplog"
+	"gopkg.hlmpn.dev/pkg/go-mcp/internal/mcplog"
 )
 
 // Notification parameter types

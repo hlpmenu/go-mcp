@@ -5,7 +5,7 @@ import (
 	"errors"
 	"fmt"
 
-	"go-mcp/types"
+	"gopkg.hlmpn.dev/pkg/go-mcp/types"
 )
 
 var (

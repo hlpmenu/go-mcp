@@ -3,8 +3,8 @@ package mcp
 import (
 	"encoding/json"
 	"fmt"
-	"go-mcp/tools"
-	"go-mcp/types"
+	"gopkg.hlmpn.dev/pkg/go-mcp/tools"
+	"gopkg.hlmpn.dev/pkg/go-mcp/types"
 )
 
 var cachedToolListJson []byte

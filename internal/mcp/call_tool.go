@@ -4,9 +4,9 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"go-mcp/internal/env"
-	"go-mcp/tools"
-	"go-mcp/types"
+	"gopkg.hlmpn.dev/pkg/go-mcp/internal/env"
+	"gopkg.hlmpn.dev/pkg/go-mcp/tools"
+	"gopkg.hlmpn.dev/pkg/go-mcp/types"
 )
 
 var (

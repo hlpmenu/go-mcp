@@ -1,10 +1,10 @@
 package meta
 
 import (
-	"go-mcp/schema"
-	"go-mcp/tools"
-	"go-mcp/types"
-	"go-mcp/internal/mcplog"
+	"gopkg.hlmpn.dev/pkg/go-mcp/schema"
+	"gopkg.hlmpn.dev/pkg/go-mcp/tools"
+	"gopkg.hlmpn.dev/pkg/go-mcp/types"
+	"gopkg.hlmpn.dev/pkg/go-mcp/internal/mcplog"
 )
 
 func (fm FunctionMeta) Register() {

@@ -1,11 +1,11 @@
 package debug
 
 import (
-	"go-mcp/types"
+	"gopkg.hlmpn.dev/pkg/go-mcp/types"
 	"net/http"
 
-	"go-mcp/constants"
-	"go-mcp/tools"
+	"gopkg.hlmpn.dev/pkg/go-mcp/constants"
+	"gopkg.hlmpn.dev/pkg/go-mcp/tools"
 
 	"gopkg.hlmpn.dev/pkg/go-logger"
 	"gopkg.hlmpn.dev/pkg/jsonres"

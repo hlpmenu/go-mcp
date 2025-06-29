@@ -2,8 +2,8 @@ package mcp
 
 import (
 	"encoding/json"
-	jsonrpc "go-mcp/internal/json_rpc"
-	"go-mcp/internal/mcplog"
+	jsonrpc "gopkg.hlmpn.dev/pkg/go-mcp/internal/json_rpc"
+	"gopkg.hlmpn.dev/pkg/go-mcp/internal/mcplog"
 )
 
 func sendResponse(enc *json.Encoder, id any, result any) {

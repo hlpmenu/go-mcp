@@ -2,7 +2,7 @@ package gomcp
 
 import (
 	"encoding/json"
-	"go-mcp/tools"
+	"gopkg.hlmpn.dev/pkg/go-mcp/tools"
 )
 
 func DecodeParams[T any](input json.RawMessage) (T, error) {

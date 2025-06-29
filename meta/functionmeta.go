@@ -2,7 +2,7 @@ package meta
 
 import (
 	"encoding/json"
-	"go-mcp/types"
+	"gopkg.hlmpn.dev/pkg/go-mcp/types"
 )
 
 type FunctionMeta struct {

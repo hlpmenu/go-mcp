@@ -1,8 +1,8 @@
 package gomcp
 
 import (
-	"go-mcp/meta"
-	"go-mcp/tools"
+	"gopkg.hlmpn.dev/pkg/go-mcp/meta"
+	"gopkg.hlmpn.dev/pkg/go-mcp/tools"
 )
 
 type ToolToRegister []*meta.FunctionMeta

@@ -2,7 +2,7 @@ package types
 
 import (
 	"encoding/json"
-	"go-mcp/schema"
+	"gopkg.hlmpn.dev/pkg/go-mcp/schema"
 )
 
 // Updated to match MCP protocol

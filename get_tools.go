@@ -1,8 +1,8 @@
 package gomcp
 
 import (
-	"go-mcp/tools"
-	"go-mcp/types"
+	"gopkg.hlmpn.dev/pkg/go-mcp/tools"
+	"gopkg.hlmpn.dev/pkg/go-mcp/types"
 )
 
 func IsRegistered(toolName string) bool {

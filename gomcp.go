@@ -2,10 +2,11 @@ package gomcp
 
 import (
 	"encoding/json"
-	"go-mcp/internal/mcp"
-	"go-mcp/tools"
-	"go-mcp/types"
+	"gopkg.hlmpn.dev/pkg/go-mcp/tools"
+	"gopkg.hlmpn.dev/pkg/go-mcp/types"
 	"os"
+
+	"gopkg.hlmpn.dev/pkg/go-mcp/internal/mcp"
 )
 
 func SetServerinfo(servername string, serverversion string) {

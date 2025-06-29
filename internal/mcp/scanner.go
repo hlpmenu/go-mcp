@@ -4,10 +4,10 @@ import (
 	"bufio"
 	"encoding/json"
 	"fmt"
-	"go-mcp/internal/mcplog"
+	"gopkg.hlmpn.dev/pkg/go-mcp/internal/mcplog"
 	"os"
 
-	jsonrpc "go-mcp/internal/json_rpc"
+	jsonrpc "gopkg.hlmpn.dev/pkg/go-mcp/internal/json_rpc"
 )
 
 func Scan() {

@@ -3,11 +3,11 @@ package gomcp_test
 import (
 	"encoding/json"
 	"errors"
-	gompc "go-mcp"
-	"go-mcp/internal/debug"
-	"go-mcp/meta"
-	"go-mcp/tools"
-	"go-mcp/internal/mcplog"
+	gompc "gopkg.hlmpn.dev/pkg/go-mcp"
+	"gopkg.hlmpn.dev/pkg/go-mcp/internal/debug"
+	"gopkg.hlmpn.dev/pkg/go-mcp/meta"
+	"gopkg.hlmpn.dev/pkg/go-mcp/tools"
+	"gopkg.hlmpn.dev/pkg/go-mcp/internal/mcplog"
 	"os"
 	"testing"
 )

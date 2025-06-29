@@ -2,8 +2,8 @@ package tools
 
 import (
 	"fmt"
-	"go-mcp/internal/mcplog"
-	"go-mcp/types"
+	"gopkg.hlmpn.dev/pkg/go-mcp/internal/mcplog"
+	"gopkg.hlmpn.dev/pkg/go-mcp/types"
 	"slices"
 )
 
