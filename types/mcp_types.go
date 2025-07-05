@@ -14,9 +14,9 @@ type PromptsCapability struct {
 }
 
 type ServerInfo struct {
-	Name         string                 `json:"name"`
-	Version      string                 `json:"version"`
-	Capabilities map[string]interface{} `json:"capabilities,omitempty"`
+	Name         string         `json:"name"`
+	Version      string         `json:"version"`
+	Capabilities map[string]any `json:"capabilities,omitempty"`
 }
 
 // MCP Initialize types

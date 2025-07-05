@@ -2,15 +2,10 @@ package mcp
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
 	"strings"
 
 	"gopkg.hlmpn.dev/pkg/go-mcp/types"
-)
-
-var (
-	ErrInvalidToolCallParams = errors.New("invalid tools/call params")
 )
 
 var initializeBytes = getInitializeBytes()
@@ -78,14 +73,4 @@ func handleInitialize(_ json.RawMessage) (json.RawMessage, error) {
 
 	// Return the pre-marshaled JSON bytes
 	return initializeBytes, nil
-}
-
-func handleToolCall(params json.RawMessage) (*types.ToolsCallResult, error) {
-	var callParams types.ToolsCallParams
-	err := json.Unmarshal(params, &callParams)
-	if err != nil {
-		return nil, errors.Join(ErrInvalidToolCallParams, err)
-	}
-
-	return callTool(callParams.Name, callParams.Arguments)
 }

@@ -9,12 +9,6 @@ import (
 	"gopkg.hlmpn.dev/pkg/go-mcp/types"
 )
 
-var (
-	ErrInvalidPromptsListParams = errors.New("invalid prompts/list params")
-	ErrInvalidPromptsGetParams  = errors.New("invalid prompts/get params")
-	ErrPromptNameRequired       = errors.New("prompt name is required")
-)
-
 func handlePrompts(params json.RawMessage, method string) (any, error) {
 	method = strings.TrimPrefix(method, "prompts/")
 	switch method {

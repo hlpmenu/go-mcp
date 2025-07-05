@@ -2,16 +2,11 @@ package mcp
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
+
 	"gopkg.hlmpn.dev/pkg/go-mcp/internal/env"
 	"gopkg.hlmpn.dev/pkg/go-mcp/tools"
 	"gopkg.hlmpn.dev/pkg/go-mcp/types"
-)
-
-var (
-	ErrInvalidToolName  = errors.New("invalid tool name")
-	ErrToolDoesNotExist = errors.New("tool does not exist")
 )
 
 func callTool(name string, args json.RawMessage) (*types.ToolsCallResult, error) {
