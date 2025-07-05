@@ -44,16 +44,29 @@ func getInitializeBytes() json.RawMessage {
 	return json.RawMessage(bytes)
 }
 
+const (
+	methodInitialize    = "initialize"
+	methodTools         = "tools"
+	methodPrompts       = "prompts"
+	methodNotifications = "notifications"
+)
+
 type MCPMethod string
 
 func (m MCPMethod) Contains(s string) bool {
 	return strings.Contains(string(m), s+"/")
+}
+func (m MCPMethod) Initialize() bool {
+	return m.Contains(methodInitialize)
 }
 func (m MCPMethod) Notifications() bool {
 	return m.Contains(methodNotifications)
 }
 func (m MCPMethod) Prompts() bool {
 	return m.Contains(methodPrompts)
+}
+func (m MCPMethod) Tools() bool {
+	return m.Contains(methodTools)
 }
 
 func handleInitialize(_ json.RawMessage) (json.RawMessage, error) {

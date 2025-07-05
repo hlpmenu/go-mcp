@@ -18,3 +18,8 @@ const (
 	JSONRPCErrorMethodNotFound = -32601 // Method not found - The method does not exist / is not available
 	JSONRPCErrorInvalidParams  = -32602 // Invalid params - Invalid method parameter(s)
 )
+
+// Type constants
+const (
+	PromptTypeString = "string"
+)

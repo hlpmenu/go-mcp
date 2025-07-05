@@ -2,7 +2,7 @@ package meta
 
 import (
 	"gopkg.hlmpn.dev/pkg/go-mcp/internal/mcplog"
-	"gopkg.hlmpn.dev/pkg/go-mcp/prompts"
+	"gopkg.hlmpn.dev/pkg/go-mcp/internal/prompts"
 	"gopkg.hlmpn.dev/pkg/go-mcp/types"
 )
 

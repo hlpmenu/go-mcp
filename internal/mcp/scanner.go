@@ -10,14 +10,6 @@ import (
 	jsonrpc "gopkg.hlmpn.dev/pkg/go-mcp/internal/json_rpc"
 )
 
-const (
-	methodInitialize    = "initialize"
-	methodToolsList     = "tools/list"
-	methodToolsCall     = "tools/call"
-	methodPrompts       = "prompts"
-	methodNotifications = "notifications"
-)
-
 func Scan() {
 
 	for stdio.Scan() {
@@ -42,7 +34,7 @@ func Scan() {
 		method := MCPMethod(request.Method)
 
 		switch {
-		case method == methodInitialize:
+		case method.Initialize():
 			result, err := handleInitialize(request.Params)
 			if err != nil {
 				sendError(request.ID, jsonrpc.JSONRPCErrorInvalidParams, err.Error())
@@ -50,20 +42,12 @@ func Scan() {
 				sendResponse(request.ID, result)
 			}
 
-		case method == methodToolsList:
-			result, err := handleToolsList(request.Params)
+		case method.Tools():
+			result, err := handleTools(request.Params, request.Method)
 			if err != nil {
 				sendError(request.ID, jsonrpc.JSONRPCErrorInvalidParams, err.Error())
 			} else {
 				sendResponse(request.ID, result)
-			}
-
-		case method == methodToolsCall:
-			result, err := handleToolCall(request.Params)
-			if err != nil {
-				sendError(request.ID, jsonrpc.JSONRPCErrorInvalidParams, err.Error())
-			} else {
-				sendResponse(request.ID, *result)
 			}
 
 		case method.Prompts():
