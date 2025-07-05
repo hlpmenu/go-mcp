@@ -2,6 +2,8 @@ package mcp
 
 import (
 	"encoding/json"
+
+	jsonrpc "gopkg.hlmpn.dev/pkg/go-mcp/internal/json_rpc"
 	"gopkg.hlmpn.dev/pkg/go-mcp/internal/mcplog"
 )
 
@@ -43,9 +45,6 @@ func handleNotificationProgress(params json.RawMessage) error {
 
 // SendToolsListChangedNotification sends tools/list_changed notification
 func SendToolsListChangedNotification(enc *json.Encoder) error {
-	notification := map[string]interface{}{
-		"jsonrpc": "2.0",
-		"method":  "notifications/tools/list_changed",
-	}
+	notification := jsonrpc.NewJSONRPCNotification("notifications/tools/list_changed", nil)
 	return enc.Encode(notification)
 }

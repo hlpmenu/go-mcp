@@ -311,7 +311,7 @@ func processMap(mapType reflect.Type) (string, error) {
 	if jsonType == EmptySchemaType {
 		// Provide appropriate type for "any" fields to avoid schema ambiguity
 		typeForAny := getTypeForAnyField(valueType)
-		return fmt.Sprintf(`"type":%s`, strconv.Quote(typeForAny)), nil
+		return "\"type\":" + strconv.Quote(typeForAny), nil
 	}
 
 	// Handle complex value types

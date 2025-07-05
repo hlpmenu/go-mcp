@@ -4,16 +4,19 @@ import (
 	"bufio"
 	"encoding/json"
 	"fmt"
-	"gopkg.hlmpn.dev/pkg/go-mcp/internal/mcplog"
 	"os"
+
+	"gopkg.hlmpn.dev/pkg/go-mcp/internal/mcplog"
+	"gopkg.hlmpn.dev/pkg/go-mcp/internal/stdout"
 
 	jsonrpc "gopkg.hlmpn.dev/pkg/go-mcp/internal/json_rpc"
 )
 
 func Scan() {
-
+	if stdout.Enc == nil {
+		stdout.Init()
+	}
 	scanner := bufio.NewScanner(os.Stdin)
-	enc := json.NewEncoder(os.Stdout)
 
 	for scanner.Scan() {
 		line := scanner.Text()
@@ -81,7 +84,7 @@ func Scan() {
 
 		default:
 			mcplog.Printf("Unknown method requested: %s", request.Method)
-			sendError(enc, request.ID, jsonrpc.JSONRPCErrorMethodNotFound, fmt.Sprintf("Method not found: %s", request.Method))
+			sendError(enc, request.ID, jsonrpc.JSONRPCErrorMethodNotFound, "Method not found: "+request.Method)
 		}
 	}
 	err := scanner.Err()

@@ -44,3 +44,11 @@ func NewJSONRPCErrorResponse(id any, e JSONRPCError) *JSONRPCResponse {
 		Error:   &e,
 	}
 }
+
+func NewJSONRPCNotification(method string, params json.RawMessage) *JSONRPCNotification {
+	return &JSONRPCNotification{
+		Jsonrpc: JSONRPCVersion20,
+		Method:  method,
+		Params:  params,
+	}
+}
