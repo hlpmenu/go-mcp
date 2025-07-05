@@ -28,14 +28,14 @@ func Scan() {
 		err := json.Unmarshal([]byte(line), request)
 		if err != nil {
 			mcplog.Printf("Parse error: %v", err)
-			sendError(enc, nil, jsonrpc.JSONRPCErrorParseError, fmt.Sprintf("Parse error: %v", err))
+			sendError(nil, jsonrpc.JSONRPCErrorParseError, fmt.Sprintf("Parse error: %v", err))
 			continue
 		}
 
 		mcplog.Printf("Method: %s, ID: %v", request.Method, request.ID)
 
 		if request.Jsonrpc != jsonrpc.JSONRPCVersion20 {
-			sendError(enc, request.ID, jsonrpc.JSONRPCErrorInvalidRequest, "Invalid Request: jsonrpc version must be 2.0")
+			sendError(request.ID, jsonrpc.JSONRPCErrorInvalidRequest, "Invalid Request: jsonrpc version must be 2.0")
 			continue
 		}
 
@@ -43,25 +43,25 @@ func Scan() {
 		case "initialize":
 			result, err := handleInitialize(request.Params)
 			if err != nil {
-				sendError(enc, request.ID, jsonrpc.JSONRPCErrorInvalidParams, err.Error())
+				sendError(request.ID, jsonrpc.JSONRPCErrorInvalidParams, err.Error())
 			} else {
-				sendResponse(enc, request.ID, result)
+				sendResponse(request.ID, result)
 			}
 
 		case "tools/list":
 			result, err := handleToolsList(request.Params)
 			if err != nil {
-				sendError(enc, request.ID, jsonrpc.JSONRPCErrorInvalidParams, err.Error())
+				sendError(request.ID, jsonrpc.JSONRPCErrorInvalidParams, err.Error())
 			} else {
-				sendResponse(enc, request.ID, result)
+				sendResponse(request.ID, result)
 			}
 
 		case "tools/call":
 			result, err := handleToolCall(request.Params)
 			if err != nil {
-				sendError(enc, request.ID, jsonrpc.JSONRPCErrorInvalidParams, err.Error())
+				sendError(request.ID, jsonrpc.JSONRPCErrorInvalidParams, err.Error())
 			} else {
-				sendResponse(enc, request.ID, *result)
+				sendResponse(request.ID, *result)
 			}
 
 		case "notifications/initialized":
@@ -84,7 +84,7 @@ func Scan() {
 
 		default:
 			mcplog.Printf("Unknown method requested: %s", request.Method)
-			sendError(enc, request.ID, jsonrpc.JSONRPCErrorMethodNotFound, "Method not found: "+request.Method)
+			sendError(request.ID, jsonrpc.JSONRPCErrorMethodNotFound, "Method not found: "+request.Method)
 		}
 	}
 	err := scanner.Err()

@@ -2,9 +2,11 @@ package mcp
 
 import (
 	"encoding/json"
+	"errors"
 
 	jsonrpc "gopkg.hlmpn.dev/pkg/go-mcp/internal/json_rpc"
 	"gopkg.hlmpn.dev/pkg/go-mcp/internal/mcplog"
+	"gopkg.hlmpn.dev/pkg/go-mcp/internal/stdout"
 )
 
 // Notification parameter types
@@ -27,7 +29,7 @@ func handleNotificationInitialized(_ json.RawMessage) error {
 func handleNotificationCancelled(params json.RawMessage) error {
 	var cancelledParams CancelledParams
 	if err := json.Unmarshal(params, &cancelledParams); err != nil {
-		return err
+		return errors.New("failed to unmarshal cancelled notification params Error: " + err.Error())
 	}
 	mcplog.Printf("Received cancellation for request %s: %s", cancelledParams.RequestID, cancelledParams.Reason)
 	// TODO: Implement actual cancellation logic here
@@ -37,14 +39,17 @@ func handleNotificationCancelled(params json.RawMessage) error {
 func handleNotificationProgress(params json.RawMessage) error {
 	var progressParams ProgressParams
 	if err := json.Unmarshal(params, &progressParams); err != nil {
-		return err
+		return errors.New("failed to unmarshal progress notification params Error: " + err.Error())
 	}
 	mcplog.Printf("Received progress update: %d/%d for token %s", progressParams.Progress, progressParams.Total, progressParams.ProgressToken)
 	return nil
 }
 
 // SendToolsListChangedNotification sends tools/list_changed notification
-func SendToolsListChangedNotification(enc *json.Encoder) error {
+func SendToolsListChangedNotification() error {
 	notification := jsonrpc.NewJSONRPCNotification("notifications/tools/list_changed", nil)
-	return enc.Encode(notification)
+	if err := stdout.Enc.Encode(notification); err != nil {
+		return errors.New("failed to send tools/list_changed notification Error: " + err.Error())
+	}
+	return nil
 }

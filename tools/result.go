@@ -21,3 +21,7 @@ func NewResultWithError(res any, err error) (json.RawMessage, error) {
 	}
 	return result, err
 }
+
+func NewDirectResult(res any) (json.RawMessage, error) {
+	return json.Marshal(res)
+}

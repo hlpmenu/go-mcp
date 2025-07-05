@@ -2,6 +2,7 @@ package gomcp
 
 import (
 	"encoding/json"
+
 	"gopkg.hlmpn.dev/pkg/go-mcp/tools"
 )
 
@@ -15,4 +16,8 @@ func NewResult(res any) (json.RawMessage, error) {
 
 func NewResultWithError(res any, err error) (json.RawMessage, error) {
 	return tools.NewResultWithError(res, err)
+}
+
+func NewDirectResult(res any) (json.RawMessage, error) {
+	return tools.NewDirectResult(res)
 }
