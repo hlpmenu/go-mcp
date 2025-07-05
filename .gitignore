@@ -1,9 +1,6 @@
-debugger
-debug
-funcutils
 temp
 tmp
-env
+.env
 
 
 # Dependencies
@@ -19,7 +16,7 @@ build/
 # Environment files
 .env
 .env.*
-
+env.sh
 # System files
 .DS_Store
 .DS_Store?
@@ -35,9 +32,6 @@ $RECYCLE.BIN/
 
 # IDE specific files
 .idea/
-.vscode/
-.cursor/
-.cursorignore
 *.swp
 *.swo
 *.swn
@@ -90,16 +84,11 @@ coverage.txt
 .air/
 
 # binary
-cursor-memory
-cursor-memory.bin
 mcp-examples
-
-ai-app-bridge.bin
-ai-app-bridge
-ai-app-bridge_dev
 mcp_log.log
 go-mpc_dev.bin
 go-mpc_dev
 test_usage
 output.json
 GEMINI.md
+test_usage/

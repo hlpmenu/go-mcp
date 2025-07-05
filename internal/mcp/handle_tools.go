@@ -32,7 +32,7 @@ func handleToolCall(params json.RawMessage) (*types.ToolsCallResult, error) {
 	return callTool(callParams.Name, callParams.Arguments)
 }
 
-var cachedToolListJson []byte
+// var cachedToolListJson []byte
 
 func handleToolsList(params json.RawMessage) (types.ToolsListResult, error) {
 	var listParams types.ToolsListParams

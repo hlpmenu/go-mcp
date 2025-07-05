@@ -2,6 +2,7 @@ package meta
 
 import (
 	"encoding/json"
+
 	"gopkg.hlmpn.dev/pkg/go-mcp/types"
 )
 
@@ -10,8 +11,9 @@ type FunctionMeta struct {
 	Description string
 	Handler     types.ToolFunc
 	Schema      any
-	jsonschema  json.RawMessage // cached raw json properties schema generated once in Register()
-	required    []string
+	//nolint:unused //
+	jsonschema json.RawMessage // cached raw json properties schema generated once in Register()
+	required   []string
 }
 
 // RawWithRequired wraps Raw() but also returns the required fields slice

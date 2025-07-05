@@ -3,6 +3,7 @@ package stdio
 import (
 	"bufio"
 	"encoding/json"
+	"errors"
 	"os"
 )
 
@@ -19,7 +20,11 @@ func Encode(v any) error {
 	if Enc == nil {
 		Init()
 	}
-	return Enc.Encode(v)
+	err := Enc.Encode(v)
+	if err != nil {
+		return errors.New("@stdio.Encode: " + err.Error())
+	}
+	return nil
 }
 func InputBytes() []byte {
 
@@ -29,7 +34,11 @@ func InputLen() int {
 	return len(Scanner.Bytes())
 }
 func InputError() error {
-	return Scanner.Err()
+	err := Scanner.Err()
+	if err != nil {
+		return errors.New("@stdio.Scanner.Err: " + err.Error())
+	}
+	return nil
 }
 
 func Init() {

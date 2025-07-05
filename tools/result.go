@@ -1,6 +1,10 @@
 package tools
 
-import "encoding/json"
+import (
+	"encoding/json"
+
+	"errors"
+)
 
 type result struct {
 	Result any `json:"result"`
@@ -11,7 +15,11 @@ func NewResult(res any) (json.RawMessage, error) {
 		Result: res,
 	}
 
-	return json.Marshal(r)
+	b, err := json.Marshal(r)
+	if err != nil {
+		return nil, errors.New("error marshaling result")
+	}
+	return json.RawMessage(b), nil
 }
 
 func NewResultWithError(res any, err error) (json.RawMessage, error) {
@@ -23,5 +31,9 @@ func NewResultWithError(res any, err error) (json.RawMessage, error) {
 }
 
 func NewDirectResult(res any) (json.RawMessage, error) {
-	return json.Marshal(res)
+	b, err := json.Marshal(res)
+	if err != nil {
+		return nil, errors.New("error marshaling result")
+	}
+	return json.RawMessage(b), nil
 }

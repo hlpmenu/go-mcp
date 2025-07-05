@@ -112,5 +112,3 @@ func Remove(name string) {
 	mcpPromptHandlers.remove(name)
 	mcpPromptDefs.remove(name)
 }
-
-

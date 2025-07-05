@@ -27,8 +27,9 @@ func sendError(id any, code int, message string) {
 		Message: message,
 	})
 
-	if err := stdio.Encode(response); err != nil {
-		// Error encoding error response - silently ignore to avoid std.lution
+	err := stdio.Encode(response)
+	if err != nil {
+		mcplog.Printf("Error encoding error response: %v", err)
 	}
 }
 

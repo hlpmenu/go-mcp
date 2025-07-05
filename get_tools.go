@@ -7,13 +7,13 @@ import (
 
 func IsRegistered(toolName string) bool {
 	_, err := tools.GetMCPTool(toolName)
-	return err == nil
+	return err == nil //nolint:wrapcheck //
 }
 
 func GetMCPTools() []*types.Tool {
-	return tools.GetMCPTools()
+	return tools.GetMCPTools() //nolint:wrapcheck //
 }
 
 func GetTool(toolName string) (types.ToolFunc, error) {
-	return tools.GetMCPTool(toolName)
+	return tools.GetMCPTool(toolName) //nolint:wrapcheck //
 }

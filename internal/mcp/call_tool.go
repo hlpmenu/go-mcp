@@ -16,7 +16,7 @@ func callTool(name string, args json.RawMessage) (*types.ToolsCallResult, error)
 
 	tool, err := tools.GetMCPTool(name)
 	if err != nil {
-		return nil, err
+		return nil, err //nolint:wrapcheck //
 	}
 	result, err := tool(args, env.PWD)
 	switch {

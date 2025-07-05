@@ -7,17 +7,17 @@ import (
 )
 
 func DecodeParams[T any](input json.RawMessage) (T, error) {
-	return tools.DecodeParams[T](input)
+	return tools.DecodeParams[T](input) //nolint:wrapcheck //
 }
 
 func NewResult(res any) (json.RawMessage, error) {
-	return tools.NewResult(res)
+	return tools.NewResult(res) //nolint:wrapcheck //
 }
 
 func NewResultWithError(res any, err error) (json.RawMessage, error) {
-	return tools.NewResultWithError(res, err)
+	return tools.NewResultWithError(res, err) //nolint:wrapcheck //
 }
 
 func NewDirectResult(res any) (json.RawMessage, error) {
-	return tools.NewDirectResult(res)
+	return tools.NewDirectResult(res) //nolint:wrapcheck //
 }

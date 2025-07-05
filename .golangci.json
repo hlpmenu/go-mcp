@@ -74,6 +74,12 @@
                 {
                     "path": "(.+)\\.go$",
                     "text": "should omit type .* from declaration of var"
+                },
+                {
+                    "linters": [
+                        "revive"
+                    ],
+                    "text": "avoid meaningless package names"
                 }
             ]
         },
@@ -263,6 +269,14 @@
                         "disabled": false,
                         "name": "var-naming"
                     }
+                ]
+            },
+            "ireturn": {
+                "allow": [
+                    "generic",
+                    "error",
+                    "empty",
+                    "stdlib"
                 ]
             }
         }

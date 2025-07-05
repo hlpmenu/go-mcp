@@ -3,10 +3,11 @@ package meta
 import (
 	"encoding/json"
 	"fmt"
-	"gopkg.hlmpn.dev/pkg/go-mcp/internal/mcplog"
 	"reflect"
 	"strconv"
 	"strings"
+
+	"gopkg.hlmpn.dev/pkg/go-mcp/internal/mcplog"
 )
 
 // getTypeForAnyField returns appropriate JSON Schema type for "any" fields
@@ -15,16 +16,16 @@ func getTypeForAnyField(fieldType reflect.Type) string {
 	switch fmt.Sprintf("%v", fieldType) {
 	case "interface {}":
 		// interface{} fields become objects to allow any structure
-		return "object"
+		return jsonTypeObject
 	case "[]uint8", "[]byte":
 		// []byte should be base64 encoded strings
 		return "string"
 	case "json.RawMessage":
 		// json.RawMessage can be any valid JSON, so object is safest
-		return "object"
+		return jsonTypeObject
 	default:
 		// Fallback to object for any unknown "any" types
-		return "object"
+		return jsonTypeObject
 	}
 }
 
@@ -58,7 +59,7 @@ func (meta *FunctionMeta) Raw() (json.RawMessage, error) {
 func (meta *FunctionMeta) genProps() (map[string]string, error) {
 	schema := meta.Schema
 	if schema == nil || reflect.ValueOf(schema).IsNil() {
-		return nil, nil
+		return nil, nil //nolint:nilnil //
 	}
 
 	schemaType := reflect.TypeOf(schema).Elem()
@@ -116,7 +117,7 @@ func (meta *FunctionMeta) genProps() (map[string]string, error) {
 				strconv.Quote(jsonType))
 
 			switch {
-			case jsonType == "object" && fieldKind == reflect.Map:
+			case jsonType == jsonTypeObject && fieldKind == reflect.Map:
 				b.WriteString(",\"additionalProperties\":{")
 				mapstr, err := processMap(fieldType)
 				if err != nil {
@@ -125,7 +126,7 @@ func (meta *FunctionMeta) genProps() (map[string]string, error) {
 				b.WriteString(mapstr)
 				b.WriteString("}")
 
-			case jsonType == "object":
+			case jsonType == jsonTypeObject:
 				b.WriteString(",\"properties\":{")
 				objstr, err := processObject(fieldType)
 				if err != nil {
@@ -134,9 +135,12 @@ func (meta *FunctionMeta) genProps() (map[string]string, error) {
 				b.WriteString(objstr)
 				b.WriteString("}")
 
-			case jsonType == "array":
+			case jsonType == jsonTypeArray:
 				b.WriteString(",\"items\":{")
-				processArray(fieldType, fieldKind, b)
+				err := processArray(fieldType, fieldKind, b)
+				if err != nil {
+					mcplog.Printf("Error processing array %s: %v", field.Name, err)
+				}
 				b.WriteString("}")
 			}
 
@@ -149,7 +153,7 @@ func (meta *FunctionMeta) genProps() (map[string]string, error) {
 	return result, nil
 }
 
-func processArray(elemType reflect.Type, elemKind reflect.Kind, b *strings.Builder) error {
+func processArray(elemType reflect.Type, _ reflect.Kind, b *strings.Builder) error {
 
 	itemKind := elemType.Elem().Kind()
 	itemType := elemType.Elem()
@@ -256,7 +260,7 @@ func processObject(elemType reflect.Type) (string, error) {
 
 			// Add extra properties based on type
 			switch {
-			case jsonType == "object" && fieldKind == reflect.Map:
+			case jsonType == jsonTypeObject && fieldKind == reflect.Map:
 				result.WriteString(",\"additionalProperties\":{")
 				mapStr, err := processMap(fieldType)
 				if err != nil {
@@ -265,7 +269,7 @@ func processObject(elemType reflect.Type) (string, error) {
 				result.WriteString(mapStr)
 				result.WriteString("}")
 
-			case jsonType == "object":
+			case jsonType == jsonTypeObject:
 				result.WriteString(",\"properties\":{")
 				nestedObj, err := processObject(fieldType)
 				if err != nil {
@@ -274,7 +278,7 @@ func processObject(elemType reflect.Type) (string, error) {
 				result.WriteString(nestedObj)
 				result.WriteString("}")
 
-			case jsonType == "array":
+			case jsonType == jsonTypeArray:
 				result.WriteString(",\"items\":{")
 				if err := processArray(fieldType, fieldKind, &result); err != nil {
 					return "", fmt.Errorf("in array field %s: %v", field.Name, err)
@@ -316,7 +320,7 @@ func processMap(mapType reflect.Type) (string, error) {
 
 	// Handle complex value types
 	switch {
-	case jsonType == "object" && valueKind == reflect.Map:
+	case jsonType == jsonTypeObject && valueKind == reflect.Map:
 		fmt.Fprintf(&result, `"type":"object","additionalProperties":{`)
 		nestedMapStr, err := processMap(valueType)
 		if err != nil {
@@ -324,7 +328,7 @@ func processMap(mapType reflect.Type) (string, error) {
 		}
 		result.WriteString(nestedMapStr)
 		result.WriteString("}")
-	case jsonType == "object":
+	case jsonType == jsonTypeObject:
 		fmt.Fprintf(&result, `"type":"object","properties":{`)
 		objStr, err := processObject(valueType)
 		if err != nil {
@@ -332,7 +336,7 @@ func processMap(mapType reflect.Type) (string, error) {
 		}
 		result.WriteString(objStr)
 		result.WriteString("}")
-	case jsonType == "array":
+	case jsonType == jsonTypeArray:
 		fmt.Fprintf(&result, `"type":"array","items":{`)
 		if err := processArray(valueType, valueKind, &result); err != nil {
 			return "", fmt.Errorf("in map value array: %v", err)

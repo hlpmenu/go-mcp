@@ -44,6 +44,11 @@ var (
 	ErrEmptyType      = errors.New("empty type provided")
 )
 
+const (
+	jsonTypeArray  = "array"
+	jsonTypeObject = "object"
+)
+
 func (j JSONTypeMap) Get(goType reflect.Type, kind reflect.Kind) (string, error) {
 
 	kindStr := kind.String()

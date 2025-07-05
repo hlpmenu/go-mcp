@@ -1,7 +1,5 @@
 package gomcp
 
-import "time"
-
 // MCP Protocol Version
 var MCPProtocolVersion = "2025-03-26"
 
@@ -10,9 +8,6 @@ const MCPProtocolVersion20250618 = "2025-06-18"
 
 // JSON-RPC Version
 const JSONRPCVersion20 = "2.0"
-
-// Cache duration for tools
-const toolsCacheDuration = 30 * time.Second
 
 // JSON-RPC Error codes
 const (
