@@ -13,3 +13,11 @@ func SendToolsListChangedNotification() error {
 	}
 	return nil
 }
+
+func SendPromptsListChangedNotification() error {
+	err := mcp.SendPromptsListChangedNotification()
+	if err != nil {
+		return errors.Join(err, errors.New("failed to send prompts/list_changed notification"))
+	}
+	return nil
+}

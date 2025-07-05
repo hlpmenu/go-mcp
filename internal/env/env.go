@@ -1,9 +1,10 @@
 package env
 
 import (
-	"gopkg.hlmpn.dev/pkg/go-mcp/internal/mcplog"
 	"log"
 	"os"
+
+	"gopkg.hlmpn.dev/pkg/go-mcp/internal/mcplog"
 )
 
 func LogEnv() {
@@ -19,7 +20,8 @@ func getWorkspaceDir() string {
 	switch {
 	case os.Getenv("GO_TEST") == "true":
 		p = os.Getenv("PWD")
-
+	case os.Getenv("WORKSPACE") != "":
+		p = os.Getenv("WORKSPACE")
 	case p == "":
 		log.Fatalf("workspace is not defined")
 	}

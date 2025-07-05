@@ -5,7 +5,7 @@ import (
 
 	jsonrpc "gopkg.hlmpn.dev/pkg/go-mcp/internal/json_rpc"
 	"gopkg.hlmpn.dev/pkg/go-mcp/internal/mcplog"
-	"gopkg.hlmpn.dev/pkg/go-mcp/internal/stdout"
+	"gopkg.hlmpn.dev/pkg/go-mcp/internal/stdio"
 )
 
 func sendResponse(id any, result any) {
@@ -16,7 +16,7 @@ func sendResponse(id any, result any) {
 		mcplog.Printf("Sending response: %s", string(jsonBytes))
 	}
 
-	if err := stdout.Enc.Encode(response); err != nil {
+	if err := stdio.Encode(response); err != nil {
 		mcplog.Printf("Error encoding response: %v", err)
 	}
 }
@@ -27,8 +27,8 @@ func sendError(id any, code int, message string) {
 		Message: message,
 	})
 
-	if err := stdout.Enc.Encode(response); err != nil {
-		// Error encoding error response - silently ignore to avoid stdout pollution
+	if err := stdio.Encode(response); err != nil {
+		// Error encoding error response - silently ignore to avoid std.lution
 	}
 }
 

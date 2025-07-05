@@ -2,6 +2,7 @@ package types
 
 import (
 	"encoding/json"
+
 	"gopkg.hlmpn.dev/pkg/go-mcp/schema"
 )
 

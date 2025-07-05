@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"strings"
 
 	"gopkg.hlmpn.dev/pkg/go-mcp/types"
 )
@@ -26,7 +27,7 @@ func getInitializeBytes() json.RawMessage {
 				ListChanged: true,
 			},
 			Prompts: &types.PromptsCapability{
-				ListChanged: false,
+				ListChanged: true,
 			},
 		},
 		ServerInfo: types.ServerInfo{
@@ -41,6 +42,18 @@ func getInitializeBytes() json.RawMessage {
 	}
 
 	return json.RawMessage(bytes)
+}
+
+type MCPMethod string
+
+func (m MCPMethod) Contains(s string) bool {
+	return strings.Contains(string(m), s+"/")
+}
+func (m MCPMethod) Notifications() bool {
+	return m.Contains(methodNotifications)
+}
+func (m MCPMethod) Prompts() bool {
+	return m.Contains(methodPrompts)
 }
 
 func handleInitialize(_ json.RawMessage) (json.RawMessage, error) {

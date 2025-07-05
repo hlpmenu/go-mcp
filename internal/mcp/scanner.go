@@ -1,32 +1,33 @@
 package mcp
 
 import (
-	"bufio"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"gopkg.hlmpn.dev/pkg/go-mcp/internal/mcplog"
-	"gopkg.hlmpn.dev/pkg/go-mcp/internal/stdout"
+	"gopkg.hlmpn.dev/pkg/go-mcp/internal/stdio"
 
 	jsonrpc "gopkg.hlmpn.dev/pkg/go-mcp/internal/json_rpc"
 )
 
-func Scan() {
-	if stdout.Enc == nil {
-		stdout.Init()
-	}
-	scanner := bufio.NewScanner(os.Stdin)
+const (
+	methodInitialize    = "initialize"
+	methodToolsList     = "tools/list"
+	methodToolsCall     = "tools/call"
+	methodPrompts       = "prompts"
+	methodNotifications = "notifications"
+)
 
-	for scanner.Scan() {
-		line := scanner.Text()
-		if line == "" {
-			continue
-		}
+func Scan() {
+
+	for stdio.Scan() {
 
 		var request = &jsonrpc.JSONRPCRequest{}
-		err := json.Unmarshal([]byte(line), request)
-		if err != nil {
+		err := json.Unmarshal(stdio.InputBytes(), request)
+		switch {
+		case err != nil && stdio.InputLen() == 0:
+			continue
+		case err != nil:
 			mcplog.Printf("Parse error: %v", err)
 			sendError(nil, jsonrpc.JSONRPCErrorParseError, fmt.Sprintf("Parse error: %v", err))
 			continue
@@ -38,9 +39,10 @@ func Scan() {
 			sendError(request.ID, jsonrpc.JSONRPCErrorInvalidRequest, "Invalid Request: jsonrpc version must be 2.0")
 			continue
 		}
+		method := MCPMethod(request.Method)
 
-		switch request.Method {
-		case "initialize":
+		switch {
+		case method == methodInitialize:
 			result, err := handleInitialize(request.Params)
 			if err != nil {
 				sendError(request.ID, jsonrpc.JSONRPCErrorInvalidParams, err.Error())
@@ -48,7 +50,7 @@ func Scan() {
 				sendResponse(request.ID, result)
 			}
 
-		case "tools/list":
+		case method == methodToolsList:
 			result, err := handleToolsList(request.Params)
 			if err != nil {
 				sendError(request.ID, jsonrpc.JSONRPCErrorInvalidParams, err.Error())
@@ -56,7 +58,7 @@ func Scan() {
 				sendResponse(request.ID, result)
 			}
 
-		case "tools/call":
+		case method == methodToolsCall:
 			result, err := handleToolCall(request.Params)
 			if err != nil {
 				sendError(request.ID, jsonrpc.JSONRPCErrorInvalidParams, err.Error())
@@ -64,30 +66,26 @@ func Scan() {
 				sendResponse(request.ID, *result)
 			}
 
-		case "notifications/initialized":
-			err := handleNotificationInitialized(request.Params)
+		case method.Prompts():
+			result, err := handlePrompts(request.Params, request.Method)
 			if err != nil {
-				mcplog.Printf("Error handling initialized notification: %v", err)
+				sendError(request.ID, jsonrpc.JSONRPCErrorInvalidParams, err.Error())
+			} else {
+				sendResponse(request.ID, result)
 			}
 
-		case "notifications/cancelled":
-			err := handleNotificationCancelled(request.Params)
+		case method.Notifications():
+			err := handleNotification(request.Params, request.Method)
 			if err != nil {
-				mcplog.Printf("Error handling cancelled notification: %v", err)
-			}
-
-		case "notifications/progress":
-			err := handleNotificationProgress(request.Params)
-			if err != nil {
-				mcplog.Printf("Error handling progress notification: %v", err)
+				mcplog.Printf("Error handling notification: %v", err)
 			}
 
 		default:
-			mcplog.Printf("Unknown method requested: %s", request.Method)
+			mcplog.Printf("Unknown method requested: %s", method)
 			sendError(request.ID, jsonrpc.JSONRPCErrorMethodNotFound, "Method not found: "+request.Method)
 		}
 	}
-	err := scanner.Err()
+	err := stdio.InputError()
 	if err != nil {
 		mcplog.Printf("Error reading input: %v", err)
 	}

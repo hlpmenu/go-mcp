@@ -3,10 +3,11 @@ package mcp
 import (
 	"encoding/json"
 	"errors"
+	"strings"
 
 	jsonrpc "gopkg.hlmpn.dev/pkg/go-mcp/internal/json_rpc"
 	"gopkg.hlmpn.dev/pkg/go-mcp/internal/mcplog"
-	"gopkg.hlmpn.dev/pkg/go-mcp/internal/stdout"
+	"gopkg.hlmpn.dev/pkg/go-mcp/internal/stdio"
 )
 
 // Notification parameter types
@@ -19,6 +20,32 @@ type ProgressParams struct {
 	ProgressToken string `json:"progressToken"`
 	Progress      int    `json:"progress"`
 	Total         int    `json:"total,omitempty"`
+}
+
+func handleNotification(params json.RawMessage, method string) error {
+	method = strings.TrimPrefix(method, "notifications/")
+	switch method {
+	case "initialized":
+		err := handleNotificationInitialized(params)
+		if err != nil {
+			mcplog.Printf("Error handling initialized notification: %v", err)
+		}
+	case "cancelled":
+		err := handleNotificationCancelled(params)
+		if err != nil {
+			mcplog.Printf("Error handling cancelled notification: %v", err)
+		}
+	case "progress":
+		err := handleNotificationProgress(params)
+		if err != nil {
+			mcplog.Printf("Error handling progress notification: %v", err)
+		}
+	default:
+		mcplog.Printf("Unknown notification method requested: %s", method)
+		return errors.New("unknown notification method requested: " + method)
+	}
+	return nil
+
 }
 
 func handleNotificationInitialized(_ json.RawMessage) error {
@@ -48,8 +75,18 @@ func handleNotificationProgress(params json.RawMessage) error {
 // SendToolsListChangedNotification sends tools/list_changed notification
 func SendToolsListChangedNotification() error {
 	notification := jsonrpc.NewJSONRPCNotification("notifications/tools/list_changed", nil)
-	if err := stdout.Enc.Encode(notification); err != nil {
+	if err := stdio.Encode(notification); err != nil {
 		return errors.New("failed to send tools/list_changed notification Error: " + err.Error())
+	}
+	return nil
+}
+
+// SendPromptsListChangedNotification sends prompts/list_changed notification
+func SendPromptsListChangedNotification() error {
+	notification := jsonrpc.NewJSONRPCNotification("notifications/prompts/list_changed", nil)
+	err := stdio.Encode(notification)
+	if err != nil {
+		return errors.New("failed to send prompts/list_changed notification Error: " + err.Error())
 	}
 	return nil
 }
