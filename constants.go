@@ -3,7 +3,10 @@ package gomcp
 import "time"
 
 // MCP Protocol Version
-const MCPProtocolVersion = "2025-03-26"
+var MCPProtocolVersion = "2025-03-26"
+
+const MCPProtocolVersion20250326 = "2025-03-26"
+const MCPProtocolVersion20250618 = "2025-06-18"
 
 // JSON-RPC Version
 const JSONRPCVersion20 = "2.0"

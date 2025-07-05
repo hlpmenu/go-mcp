@@ -41,8 +41,8 @@ type PromptsListParams struct {
 }
 
 type PromptsListResult struct {
-	Prompts    []Prompt `json:"prompts"`
-	NextCursor *string  `json:"nextCursor,omitempty"`
+	Prompts    []*Prompt `json:"prompts"`
+	NextCursor *string   `json:"nextCursor,omitempty"`
 }
 
 type PromptsGetParams struct {

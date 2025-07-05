@@ -3,13 +3,13 @@
         "jsonrpc": "2.0",
         "id": 2,
         "result": {
-            "description": "Code review prompt",
+            "description": "A test prompt",
             "messages": [
                 {
                     "role": "user",
                     "content": {
                         "type": "text",
-                        "text": "Please review this Python code:\ndef hello():\n    print('world')"
+                        "text": "This is a test prompt message"
                     }
                 }
             ]
@@ -21,23 +21,14 @@
         "result": {
             "prompts": [
                 {
-                    "name": "code_review",
-                    "description": "Asks the LLM to analyze code quality and suggest improvements",
-                    "arguments": [
-                        {
-                            "name": "code",
-                            "description": "The code to review",
-                            "required": true
-                        }
-                    ]
+                    "name": "test_prompt",
+                    "description": "A test prompt"
                 }
-            ],
-            "nextCursor": "next-page-cursor"
+            ]
         }
     },
     "prompt_list_changed_notification": {
         "jsonrpc": "2.0",
         "method": "notifications/prompts/list_changed"
     }
-
 }

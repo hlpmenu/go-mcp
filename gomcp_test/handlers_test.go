@@ -13,7 +13,19 @@ var testPromptMeta = meta.PromptMeta{
 		Description: strPtr("A test prompt"),
 	},
 	Handler: func(_ json.RawMessage, workspaceDir string) (json.RawMessage, error) {
-		return nil, nil
+		response := map[string]interface{}{
+			"description": "A test prompt",
+			"messages": []map[string]interface{}{
+				{
+					"role": "user",
+					"content": map[string]interface{}{
+						"type": "text",
+						"text": "This is a test prompt message",
+					},
+				},
+			},
+		}
+		return json.Marshal(response)
 	},
 }
 

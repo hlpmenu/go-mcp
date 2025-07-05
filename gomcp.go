@@ -2,9 +2,10 @@ package gomcp
 
 import (
 	"encoding/json"
+	"os"
+
 	"gopkg.hlmpn.dev/pkg/go-mcp/tools"
 	"gopkg.hlmpn.dev/pkg/go-mcp/types"
-	"os"
 
 	"gopkg.hlmpn.dev/pkg/go-mcp/internal/mcp"
 )
@@ -43,7 +44,7 @@ func writeToolList() {
 		return
 	}
 
-	err = os.WriteFile("output.json", jsonData, 0644)
+	err = os.WriteFile("output.json", jsonData, 0600)
 	if err != nil {
 		LogPrintf("Error writing tool list: %v", err)
 		return

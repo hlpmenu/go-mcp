@@ -3,10 +3,16 @@ package mcp
 import (
 	"encoding/json"
 	"errors"
-	"fmt"
 	"strings"
 
+	"gopkg.hlmpn.dev/pkg/go-mcp/internal/prompts"
 	"gopkg.hlmpn.dev/pkg/go-mcp/types"
+)
+
+var (
+	ErrInvalidPromptsListParams = errors.New("invalid prompts/list params")
+	ErrInvalidPromptsGetParams  = errors.New("invalid prompts/get params")
+	ErrPromptNameRequired       = errors.New("prompt name is required")
 )
 
 func handlePrompts(params json.RawMessage, method string) (any, error) {
@@ -22,40 +28,50 @@ func handlePrompts(params json.RawMessage, method string) (any, error) {
 }
 
 // handlePromptsList handles the prompts/list request
-func handlePromptsList(params json.RawMessage) (*types.PromptsListResult, error) {
+func handlePromptsList(params json.RawMessage) (json.RawMessage, error) {
 	var listParams types.PromptsListParams
 	if len(params) > 0 {
-		if err := json.Unmarshal(params, &listParams); err != nil {
-			return nil, fmt.Errorf("invalid prompts/list params: %w", err)
+		err := json.Unmarshal(params, &listParams)
+		if err != nil {
+			return nil, errors.Join(ErrInvalidPromptsListParams, err)
 		}
 	}
 
-	// TODO: Implement actual prompt retrieval from registry
-	// For now, return empty list as this is just the architecture
-	prompts := make([]types.Prompt, 0)
+	// Get prompts from registry
+	registryPrompts := prompts.GetMCPPrompts()
 
-	return &types.PromptsListResult{
-		Prompts:    prompts,
+	// Create proper PromptsListResult and marshal to json.RawMessage
+	result := &types.PromptsListResult{
+		Prompts:    registryPrompts,
 		NextCursor: nil, // No pagination for now
-	}, nil
+	}
+
+	bytes, err := json.Marshal(result)
+	if err != nil {
+		return nil, errors.New("failed to marshal prompts list result Error: " + err.Error())
+	}
+
+	return json.RawMessage(bytes), nil
 }
 
 // handlePromptsGet handles the prompts/get request
-func handlePromptsGet(params json.RawMessage) (*types.PromptsGetResult, error) {
+func handlePromptsGet(params json.RawMessage) (json.RawMessage, error) {
 	var getParams types.PromptsGetParams
-	if err := json.Unmarshal(params, &getParams); err != nil {
-		return nil, fmt.Errorf("invalid prompts/get params: %w", err)
+	err := json.Unmarshal(params, &getParams)
+	if err != nil {
+		return nil, errors.Join(ErrInvalidPromptsGetParams, err)
 	}
 
-	// TODO: Implement actual prompt retrieval and processing
-	// For now, return empty result as this is just the architecture
 	if getParams.Name == "" {
-		return nil, errors.New("prompt name is required")
+		return nil, ErrPromptNameRequired
 	}
 
-	// Placeholder implementation
-	return &types.PromptsGetResult{
-		Description: nil,
-		Messages:    make([]types.PromptMessage, 0),
-	}, nil
+	// Get the prompt handler from registry
+	handler, err := prompts.GetMCPPrompt(getParams.Name)
+	if err != nil {
+		return nil, errors.New("prompt not found Error: " + err.Error())
+	}
+
+	// Execute the prompt handler - it should return the PromptsGetResult as json.RawMessage
+	return handler(getParams.Arguments, "")
 }
