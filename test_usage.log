@@ -80,3 +80,23 @@
 2025/07/05 18:38:48 Sending response: {"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"test_usage","title":"test_usage","description":"A simple test tool that echoes back the input with a timestamp.","inputSchema":{"type":"object","properties":{"validation_string":{"description":"A string to validate the tool is working","type":"string"}},"required":["validation_string"],"additionalProperties":false}}]}}
 2025/07/05 18:38:48 Method: tools/list, ID: 3
 2025/07/05 18:38:48 Sending response: {"jsonrpc":"2.0","id":3,"result":{"tools":[{"name":"test_usage","title":"test_usage","description":"A simple test tool that echoes back the input with a timestamp.","inputSchema":{"type":"object","properties":{"validation_string":{"description":"A string to validate the tool is working","type":"string"}},"required":["validation_string"],"additionalProperties":false}}]}}
+2025/07/06 01:02:03 Method: initialize, ID: 0
+2025/07/06 01:02:03 Sending response: {"jsonrpc":"2.0","id":0,"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":true},"resources":{"listChanged":true},"prompts":{}},"serverInfo":{"name":"","version":""}}}
+2025/07/06 01:02:04 Method: notifications/initialized, ID: <nil>
+2025/07/06 01:02:04 Client initialized notification received
+2025/07/06 01:02:04 Method: tools/list, ID: 1
+2025/07/06 01:02:04 Sending response: {"jsonrpc":"2.0","id":1,"result":{"tools":[{"name":"test_usage","title":"test_usage","description":"A simple test tool that echoes back the input with a timestamp.","inputSchema":{"type":"object","properties":{"validation_string":{"description":"A string to validate the tool is working","type":"string"}},"required":["validation_string"],"additionalProperties":false}}]}}
+2025/07/06 01:02:04 Method: tools/list, ID: 2
+2025/07/06 01:02:04 Sending response: {"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"test_usage","title":"test_usage","description":"A simple test tool that echoes back the input with a timestamp.","inputSchema":{"type":"object","properties":{"validation_string":{"description":"A string to validate the tool is working","type":"string"}},"required":["validation_string"],"additionalProperties":false}}]}}
+2025/07/06 01:02:04 Method: tools/list, ID: 3
+2025/07/06 01:02:04 Sending response: {"jsonrpc":"2.0","id":3,"result":{"tools":[{"name":"test_usage","title":"test_usage","description":"A simple test tool that echoes back the input with a timestamp.","inputSchema":{"type":"object","properties":{"validation_string":{"description":"A string to validate the tool is working","type":"string"}},"required":["validation_string"],"additionalProperties":false}}]}}
+2025/07/10 15:27:50 Method: initialize, ID: 0
+2025/07/10 15:27:50 Sending response: {"jsonrpc":"2.0","id":0,"result":{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":true},"resources":{"listChanged":true},"prompts":{}},"serverInfo":{"name":"","version":""}}}
+2025/07/10 15:27:50 Method: notifications/initialized, ID: <nil>
+2025/07/10 15:27:50 Client initialized notification received
+2025/07/10 15:27:51 Method: tools/list, ID: 1
+2025/07/10 15:27:51 Sending response: {"jsonrpc":"2.0","id":1,"result":{"tools":[{"name":"test_usage","title":"test_usage","description":"A simple test tool that echoes back the input with a timestamp.","inputSchema":{"type":"object","properties":{"validation_string":{"description":"A string to validate the tool is working","type":"string"}},"required":["validation_string"],"additionalProperties":false}}]}}
+2025/07/10 15:27:51 Method: tools/list, ID: 2
+2025/07/10 15:27:51 Sending response: {"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"test_usage","title":"test_usage","description":"A simple test tool that echoes back the input with a timestamp.","inputSchema":{"type":"object","properties":{"validation_string":{"description":"A string to validate the tool is working","type":"string"}},"required":["validation_string"],"additionalProperties":false}}]}}
+2025/07/10 15:27:51 Method: tools/list, ID: 3
+2025/07/10 15:27:51 Sending response: {"jsonrpc":"2.0","id":3,"result":{"tools":[{"name":"test_usage","title":"test_usage","description":"A simple test tool that echoes back the input with a timestamp.","inputSchema":{"type":"object","properties":{"validation_string":{"description":"A string to validate the tool is working","type":"string"}},"required":["validation_string"],"additionalProperties":false}}]}}
