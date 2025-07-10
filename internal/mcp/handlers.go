@@ -52,7 +52,7 @@ func (m MCPMethod) Contains(s string) bool {
 	return strings.Contains(string(m), s+"/")
 }
 func (m MCPMethod) Initialize() bool {
-	return m.Contains(methodInitialize)
+	return string(m) == methodInitialize
 }
 func (m MCPMethod) Notifications() bool {
 	return m.Contains(methodNotifications)
