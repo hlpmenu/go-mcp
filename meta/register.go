@@ -1,10 +1,10 @@
 package meta
 
 import (
+	"gopkg.hlmpn.dev/pkg/go-mcp/internal/mcplog"
 	"gopkg.hlmpn.dev/pkg/go-mcp/schema"
 	"gopkg.hlmpn.dev/pkg/go-mcp/tools"
 	"gopkg.hlmpn.dev/pkg/go-mcp/types"
-	"gopkg.hlmpn.dev/pkg/go-mcp/internal/mcplog"
 )
 
 func (fm FunctionMeta) Register() {
@@ -15,6 +15,10 @@ func (fm FunctionMeta) Register() {
 	if err != nil {
 		mcplog.Printf("Error generating schema for %s: %v", fm.Name, err)
 		return
+	}
+
+	if len(required) == 0 {
+		required = make([]string, 0)
 	}
 
 	// Create the InputSchema structure for MCP
