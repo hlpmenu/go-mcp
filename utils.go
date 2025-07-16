@@ -3,6 +3,7 @@ package gomcp
 import (
 	"encoding/json"
 
+	"gopkg.hlmpn.dev/pkg/go-mcp/internal/env"
 	"gopkg.hlmpn.dev/pkg/go-mcp/tools"
 )
 
@@ -20,4 +21,8 @@ func NewResultWithError(res any, err error) (json.RawMessage, error) {
 
 func NewDirectResult(res any) (json.RawMessage, error) {
 	return tools.NewDirectResult(res) //nolint:wrapcheck //
+}
+
+func WorkspaceDir() string {
+	return env.PWD
 }
