@@ -2,8 +2,10 @@ package gomcp
 
 import (
 	"encoding/json"
+	"errors"
 
 	"gopkg.hlmpn.dev/pkg/go-mcp/internal/env"
+	"gopkg.hlmpn.dev/pkg/go-mcp/internal/stdio"
 	"gopkg.hlmpn.dev/pkg/go-mcp/tools"
 )
 
@@ -25,4 +27,12 @@ func NewDirectResult(res any) (json.RawMessage, error) {
 
 func WorkspaceDir() string {
 	return env.PWD
+}
+
+func WriteRaw(data any) error {
+	err := stdio.Encode(data)
+	if err != nil {
+		return errors.New("failed to write data Error: " + err.Error())
+	}
+	return nil
 }
