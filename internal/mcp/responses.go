@@ -12,8 +12,10 @@ func sendResponse(id any, result any) {
 	response := jsonrpc.NewJSONRPCResponse(id, result)
 
 	// Log the actual JSON being sent to file
-	if jsonBytes, err := json.Marshal(response); err == nil {
-		mcplog.Printf("Sending response: %s", string(jsonBytes))
+	if mcplog.ShouldLog {
+		if jsonBytes, err := json.Marshal(response); err == nil {
+			mcplog.Printf("Sending response: %s", string(jsonBytes))
+		}
 	}
 
 	if err := stdio.Encode(response); err != nil {
@@ -22,6 +24,7 @@ func sendResponse(id any, result any) {
 }
 
 func sendError(id any, code int, message string) {
+
 	response := jsonrpc.NewJSONRPCErrorResponse(id, jsonrpc.JSONRPCError{
 		Code:    code,
 		Message: message,
@@ -30,14 +33,5 @@ func sendError(id any, code int, message string) {
 	err := stdio.Encode(response)
 	if err != nil {
 		mcplog.Printf("Error encoding error response: %v", err)
-	}
-}
-
-func SendResponse(response interface{}) {
-	jsonBytes, err := json.Marshal(response)
-	if err == nil {
-		mcplog.Printf("Sending response: %s", string(jsonBytes))
-	} else {
-		mcplog.Printf("Error encoding response: %v", err)
 	}
 }
