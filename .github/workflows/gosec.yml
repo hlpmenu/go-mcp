@@ -29,7 +29,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run Gosec Security Scanner
-        uses: securego/gosec@35e7bc1a94c4df54c5f3f5debd3241b752c65a1a
+        uses: securego/gosec@ef7adab98ce3c9599c340cb6d6e988f666d9a866
         with:
           # Using a different filename to avoid conflict with Scorecard
           args: '-no-fail -fmt sarif -out gosec-results.sarif ./...'
